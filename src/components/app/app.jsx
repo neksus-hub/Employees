@@ -8,6 +8,13 @@ import AddEmployeesPanel from "../add-employees-panel/add-employees-panel";
 
 
 function App() {
+
+    const data = [
+        { name: 'Ivan', salary: 500, increase: true },
+        { name: 'Stepan', salary: 300, increase: true },
+        { name: 'Petr', salary: 800, increase: true }
+    ];
+
     return (
         <div className="app">
             <InfoPanel />
@@ -16,7 +23,7 @@ function App() {
                 <AppFilter />
             </div>
 
-            <EmployeesList />
+            <EmployeesList data={data} />
             <AddEmployeesPanel />
         </div>
     );
