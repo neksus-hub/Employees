@@ -10,9 +10,9 @@ import AddEmployeesPanel from "../add-employees-panel/add-employees-panel";
 function App() {
 
     const data = [
-        { name: 'Ivan', salary: 500, increase: true },
-        { name: 'Stepan', salary: 300, increase: true },
-        { name: 'Petr', salary: 800, increase: true }
+        { name: 'Ivan', salary: 500, increase: false },
+        { name: 'Stepan', salary: 300, increase: false },
+        { name: 'Petr', salary: 800, increase: false }
     ];
 
     return (
