@@ -16,8 +16,19 @@ class AddEmployeesPanel extends Component {
         })
     }
 
+    onSubmitItem = (e) => {
+        e.preventDefault();
+        const { name, salary } = this.state;
+        this.props.addNewEmployee(name, salary);
+        this.setState({
+            name: "",
+            salary: "",
+        });
+    };
+
     render() {
         const { name, salary } = this.state
+        const { addNewEmployee } = this.props
 
 
         return (
@@ -39,7 +50,7 @@ class AddEmployeesPanel extends Component {
                         onChange={this.onValueChange} />
 
                     <button type="submit"
-                        className="btn btn-outline-light">Добавить</button>
+                        className="btn btn-outline-light" onClick={this.onSubmitItem}>Добавить</button>
                 </form>
             </div>
         )
