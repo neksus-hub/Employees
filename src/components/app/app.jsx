@@ -15,9 +15,9 @@ class App extends Component {
         super(props);
         this.state = {
             data: [
-                { id: 1, name: 'Ivan', salary: 500, increase: false },
-                { id: 2, name: 'Stepan', salary: 300, increase: false },
-                { id: 3, name: 'Petr', salary: 800, increase: false }
+                { id: 1, name: 'Ivan', salary: 500, increase: false, star: true },
+                { id: 2, name: 'Stepan', salary: 300, increase: true, star: false },
+                { id: 3, name: 'Petr', salary: 800, increase: false, star: false }
             ]
         }
 
@@ -29,7 +29,8 @@ class App extends Component {
                 id: data.length + 1,
                 name: name,
                 salary: salary,
-                increase: false
+                increase: false,
+                star: false
             }
             return {
                 data: [...data, newEmployee]
@@ -46,11 +47,23 @@ class App extends Component {
         })
     }
 
+    onToggleProp = (id, prop) => {
+        this.setState(({ data }) => ({
+            data: data.map(item => {
+                if (item.id === id) {
+                    return { ...item, [prop]: !item[prop] }
+                }
+                return item
+            })
+        }))
+    }
+
     render() {
-        console.log(this.state.data)
+        const employeesCount = this.state.data.length;
+        const increaseCount = this.state.data.filter(item => item.increase).length;
         return (
             <div className="app">
-                <InfoPanel />
+                <InfoPanel employeesCount={employeesCount} increaseCount={increaseCount} />
                 <div className="search-panel">
                     <SearchPanel />
                     <AppFilter />
@@ -59,6 +72,7 @@ class App extends Component {
                 <EmployeesList
                     data={this.state.data}
                     onDelete={this.deleteItem}
+                    onToggleProp={this.onToggleProp}
                 />
                 <AddEmployeesPanel addNewEmployee={this.addItem} />
             </div>

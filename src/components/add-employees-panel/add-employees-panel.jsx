@@ -18,18 +18,18 @@ class AddEmployeesPanel extends Component {
 
     onSubmitItem = (e) => {
         e.preventDefault();
-        const { name, salary } = this.state;
-        this.props.addNewEmployee(name, salary);
-        this.setState({
-            name: "",
-            salary: "",
-        });
+        const { addNewEmployee } = this.props
+        if (this.state.name || this.state.salary !== '') {
+            addNewEmployee(this.state.name, this.state.salary);
+            this.setState({
+                name: "",
+                salary: "",
+            });
+        }
     };
 
     render() {
         const { name, salary } = this.state
-        const { addNewEmployee } = this.props
-
 
         return (
             <div className="app-add-form">
