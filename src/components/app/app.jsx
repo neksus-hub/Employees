@@ -15,10 +15,12 @@ class App extends Component {
         super(props);
         this.state = {
             data: [
-                { id: 1, name: 'Ivan', salary: 500, increase: false, star: true },
-                { id: 2, name: 'Stepan', salary: 300, increase: true, star: false },
+                { id: 1, name: 'Ivan', salary: 1500, increase: false, star: true },
+                { id: 2, name: 'Stepan', salary: 1300, increase: true, star: false },
                 { id: 3, name: 'Petr', salary: 800, increase: false, star: false }
-            ]
+            ],
+            term: '',
+            filter: ''
         }
 
     }
@@ -58,19 +60,48 @@ class App extends Component {
         }))
     }
 
+    searchEmp = (items, term) => {
+        if (term.length === 0) {
+            return items
+        }
+
+        return items.filter(item => {
+            return item.name.indexOf(term) > -1
+        })
+    }
+
+    onSearchUpdate = (term) => {
+        this.setState({ term });
+    }
+
+    onFilterSelect = (filter) => {
+        this.setState({ filter });
+    }
+
+    filterEmployee = (data, filter) => {
+        switch (filter) {
+            case 'star': return data.filter(item => item.star)
+            case 'moreThousand': return data.filter(item => item.salary > 1000)
+            default: return data
+        }
+    }
+
+
     render() {
+        const { data, term, filter } = this.state;
         const employeesCount = this.state.data.length;
         const increaseCount = this.state.data.filter(item => item.increase).length;
+        const visibleData = this.filterEmployee(this.searchEmp(data, term), filter)
         return (
             <div className="app">
                 <InfoPanel employeesCount={employeesCount} increaseCount={increaseCount} />
                 <div className="search-panel">
-                    <SearchPanel />
-                    <AppFilter />
+                    <SearchPanel onSearchUpdate={this.onSearchUpdate} />
+                    <AppFilter filter={filter} onFilterSelect={this.onFilterSelect} />
                 </div>
 
                 <EmployeesList
-                    data={this.state.data}
+                    data={visibleData}
                     onDelete={this.deleteItem}
                     onToggleProp={this.onToggleProp}
                 />
