@@ -86,6 +86,23 @@ class App extends Component {
         }
     }
 
+    onChangeSalary = (e, id, data) => {
+        const newSalary = e.target.value
+        /*         data.map(item => {
+                    if (item.id === id) {
+                        console.log(e.target.value)
+                    }
+                }) */
+        this.setState(({ data }) => ({
+            data: data.map(item => {
+                if (item.id === id) {
+                    return { ...item, salary: newSalary }
+                }
+
+                return item
+            })
+        }))
+    }
 
     render() {
         const { data, term, filter } = this.state;
@@ -104,6 +121,7 @@ class App extends Component {
                     data={visibleData}
                     onDelete={this.deleteItem}
                     onToggleProp={this.onToggleProp}
+                    onChangeSalary={this.onChangeSalary}
                 />
                 <AddEmployeesPanel addNewEmployee={this.addItem} />
             </div>
